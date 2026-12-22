@@ -1,10 +1,10 @@
 {
  "id": "/shot-app/",
- "name": "شوت",
- "short_name": "شوت",
+ "name": "System SHOT",
+ "short_name": "System SHOT",
  "lang": "ar-EG",
  "dir": "rtl",
- "description": "شوت: المبيعات والمصاريف والجرد",
+ "description": "System SHOT: المبيعات والمصاريف والجرد",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

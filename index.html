@@ -7,9 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="شوت">
+<meta name="apple-mobile-web-app-title" content="System SHOT">
 <meta name="format-detection" content="telephone=no">
-<title>شوت</title>
+<title>System SHOT</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
@@ -241,7 +241,7 @@ button.rowitem:active{background:var(--card2)}
   <header class="topbar">
     <div class="brand">
       <div class="logo" dir="ltr">SHOT</div>
-      <div><b>شوت</b><small id="brandSub">دفتر الكافيه</small></div>
+      <div><b style="font-size:15.5px;letter-spacing:.2px">System SHOT</b><small id="brandSub">دفتر الكافيه</small></div>
     </div>
     <div class="spacer"></div>
     <button class="datechip today" id="dateChip"><span class="dot"></span><span id="dateTxt">النهارده</span></button>
@@ -459,7 +459,7 @@ async function doInstall(){
   }
   installHelp();
 }
-window.addEventListener('appinstalled',()=>{deferredInstall=null;toast('شوت اتثبت على الموبايل');});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;toast('System SHOT اتثبت على الموبايل');});
 
 function el(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1183,13 +1183,13 @@ function openMore(){
   };
   const inst=el('button','rowitem');
   inst.style.cssText='background:linear-gradient(160deg,#221A3A,#141122);border:1px solid #3B2C60;border-radius:16px;padding:14px;margin-bottom:12px;width:100%';
-  inst.innerHTML='<div class="grow"><div class="t" style="font-size:15px">'+(isStandalone()?'شوت متثبت على الموبايل ✓':'ثبّت شوت على الموبايل')+'</div><div class="s">'+(isStandalone()?'شغال كتطبيق مستقل':'أيقونة على الشاشة، ويفتح من غير متصفح')+'</div></div><span style="color:var(--pur2);font-size:20px">⤓</span>';
+  inst.innerHTML='<div class="grow"><div class="t" style="font-size:15px">'+(isStandalone()?'System SHOT متثبت ✓':'ثبّت System SHOT على الموبايل')+'</div><div class="s">'+(isStandalone()?'شغال كتطبيق مستقل':'أيقونة على الشاشة، ويفتح من غير متصفح')+'</div></div><span style="color:var(--pur2);font-size:20px">⤓</span>';
   inst.addEventListener('click',()=>{ if(isStandalone()){toast('متثبت بالفعل');return;} closeSheet(); doInstall(); });
   body.appendChild(inst);
   body.appendChild(mk('الأصناف والأسعار','إضافة وتعديل ومسح أي صنف وسعره والريسبي',()=>{closeSheet();go('items');}));
   body.appendChild(mk('ربط الشيت','اللينك والمفتاح، من غير كود من حد',()=>{closeSheet();sheetSettings();}));
   body.appendChild(mk('النسخة الاحتياطية','نزّل نسخة أو رجّع نسخة قديمة',()=>{closeSheet();backupSheet();}));
-  body.appendChild(mk('عن البرنامج','إصدار 1.0 · شوت',()=>{toast('شوت · دفتر الكافيه');}));
+  body.appendChild(mk('عن البرنامج','إصدار 1.0 · System SHOT',()=>{toast('System SHOT · دفتر الكافيه');}));
   openSheet({title:'المزيد',body});
 }
 function sheetSettings(){
@@ -1231,7 +1231,7 @@ function sheetSettings(){
 
 function installHelp(){
   const body=el('div','');
-  body.appendChild(el('p','tiny muted','التثبيت بيخلي شوت يفتح من أيقونة على الشاشة زي أي برنامج — من غير شريط المتصفح، وبيشتغل من غير نت.'));
+  body.appendChild(el('p','tiny muted','التثبيت بيخلي System SHOT يفتح من أيقونة على الشاشة زي أي برنامج — من غير شريط المتصفح، وبيشتغل من غير نت.'));
   const card=el('div','card');
   card.innerHTML='<div style="display:grid;gap:11px;font-size:13.5px">'+
    '<div><b style="color:var(--pur2)">1.</b> افتح اللينك في Chrome</div>'+
@@ -1245,7 +1245,7 @@ function installHelp(){
     if(deferredInstall){doInstall();}
     else{toast('اتبع الخطوات الأربعة اللي فوق');}
   });
-  openSheet({title:'تثبيت شوت على الموبايل',body,foot:[b]});
+  openSheet({title:'تثبيت System SHOT على الموبايل',body,foot:[b]});
 }
 
 function backupSheet(){
@@ -1301,7 +1301,7 @@ async function importBackup(file){
   try{
     const j=JSON.parse(await file.text());
     const p=parseStore(JSON.stringify(j.store||j));
-    if(!p){toast('الملف مش نسخة شوت');return;}
+    if(!p){toast('الملف مش نسخة System SHOT');return;}
     S=p;lastSaved='';save();render();closeSheet();toast('رجّعت النسخة');
   }catch(e){toast('الملف مش مقروء');}
 }
