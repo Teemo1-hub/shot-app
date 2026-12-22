@@ -74,7 +74,7 @@ main:before{content:"";position:absolute;top:-40px;left:-10%;right:-10%;height:3
 
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
-  padding:9px 6px calc(11px + var(--safe-b));
+  padding:9px 6px calc(14px + var(--safe-b));
   background:rgba(13,12,18,.92);backdrop-filter:blur(20px) saturate(140%);
   border-top:1px solid rgba(255,255,255,.055);
 }
@@ -91,7 +91,7 @@ main:before{content:"";position:absolute;top:-40px;left:-10%;right:-10%;height:3
 .hd small{font-size:11.5px;color:var(--mut)}
 .muted{color:var(--mut)}
 .tiny{font-size:11.5px}
-.money{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.money{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate;display:inline-block}
 .egp{font-size:.72em;color:var(--mut);font-weight:600;margin-inline-start:2px}
 .hero{
   border-radius:24px;padding:17px 17px 15px;position:relative;overflow:hidden;margin-top:4px;
@@ -136,7 +136,8 @@ select.inp{appearance:none;background-image:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 
-.rowitem{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.rowitem{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-bottom:1px solid var(--line);background:var(--card);text-align:right;transition:background .15s}
+button.rowitem:active{background:var(--card2)}
 .rowitem:last-child{border-bottom:0}
 .rowitem .grow{flex:1;min-width:0}
 .rowitem .t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -199,12 +200,12 @@ select.inp{appearance:none;background-image:none}
 .x{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--mut);font-size:16px}
 
 .toast{
-  position:fixed;bottom:calc(92px + var(--safe-b));right:50%;transform:translate(50%,20px);z-index:70;
+  position:fixed;bottom:calc(146px + var(--safe-b));left:50%;transform:translate(-50%,18px);z-index:70;visibility:hidden;
   display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;
   background:#211E2E;border:1px solid #322C46;box-shadow:0 14px 40px rgba(0,0,0,.5);
   font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;
 }
-.toast.show{opacity:1;transform:translate(50%,0);pointer-events:auto}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;visibility:visible}
 .toast button{color:var(--pur2);font-weight:800;font-size:13px}
 
 .stepper{display:flex;align-items:center;gap:0;background:#100F16;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -212,7 +213,7 @@ select.inp{appearance:none;background-image:none}
 .stepper button:active{background:var(--card2)}
 .stepper .v{min-width:34px;text-align:center;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
 
-.dayrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.dayrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-bottom:1px solid var(--line);background:transparent;text-align:right}
 .dayrow:last-child{border-bottom:0}
 .dayrow .d{width:46px;flex:none;text-align:center}
 .dayrow .d b{display:block;font-size:17px;font-weight:800;line-height:1.1}
@@ -651,7 +652,9 @@ function editSaleLine(lineId){
 function renderExpenses(root){
   const d=D(false);
   const hero=el('div','hero');
-  hero.innerHTML='<div class="lab">مصاريف النهارده</div><div class="big">'+money(sumExp(d))+'<span class="egp" style="font-size:14px"> ج</span></div>'+
+  hero.innerHTML='<div class="lab">'+niceDate(curDay)+' · '+dayName(curDay)+'</div>'+
+    '<div style="font-size:11.5px;color:#7F7894;font-weight:600;margin-top:6px">مصاريف اليوم</div>'+
+    '<div class="big">'+money(sumExp(d))+'<span class="egp" style="font-size:14px"> ج</span></div>'+
     '<div class="row"><div class="kpi"><b>'+d.expenses.length+'</b><span>بند</span></div>'+
     '<div class="kpi"><b>'+money(sumSales(d)-sumExp(d))+'</b><span>الصافي</span></div></div>';
   root.appendChild(hero);
@@ -659,7 +662,7 @@ function renderExpenses(root){
   const list=el('div','list');
   if(!d.expenses.length)list.appendChild(el('div','empty','لسه مفيش مصاريف'));
   d.expenses.forEach(r=>{
-    const row=el('div','rowitem');
+    const row=el('button','rowitem');
     row.innerHTML='<div class="grow"><div class="t">'+esc(r.name)+'</div><div class="s">'+(r.cat?esc(r.cat):'بدون تصنيف')+(r.q?' · '+qty(r.q)+' '+esc(r.unit||''):'')+'</div></div>'+
       '<div class="money" style="font-weight:800">'+money(r.amount)+' ج</div>';
     row.addEventListener('click',()=>editExpense(r.id));
@@ -737,11 +740,11 @@ function renderStock(root){
   const rows=S.stock.filter(s=>!q||s.name.indexOf(q)>-1);
   if(!rows.length)list.appendChild(el('div','empty','مفيش خامة بالاسم ده'));
   rows.forEach(s=>{
-    const row=el('div','rowitem');
+    const row=el('button','rowitem');
     const warn=s.min!=null&&s.qty!=null&&s.qty<=s.min;
     row.innerHTML='<div class="grow"><div class="t">'+esc(s.name)+'</div>'+
-      '<div class="s">'+(s.min!=null?'الحد الأدنى '+qty(s.min)+' '+esc(s.unit):'من غير حد أدنى')+'</div></div>'+
-      '<div style="text-align:left"><b class="money" style="font-size:15px;color:'+(warn?'var(--bad)':'var(--txt)')+'">'+qty(s.qty)+'</b> <span class="tiny muted">'+esc(s.unit)+'</span></div>';
+      (s.min!=null?'<div class="s">الحد الأدنى '+qty(s.min)+' '+esc(s.unit)+'</div>':'<div class="s">'+esc(s.unit)+'</div>')+'</div>'+
+      '<div style="text-align:left"><b class="money" style="font-size:16px;color:'+(warn?'var(--bad)':'var(--txt)')+'">'+qty(s.qty)+'</b> <span class="tiny muted">'+esc(s.unit)+'</span></div>';
     row.addEventListener('click',()=>editStockItem(s.id));
     list.appendChild(row);
   });
@@ -834,7 +837,7 @@ function renderDays(root){
   if(!all.length)list.appendChild(el('div','empty','مفيش أيام في الشهر ده'));
   all.forEach(k=>{
     const tt=dayTotals(k);
-    const row=el('div','dayrow'+(k===curDay?' today':''));
+    const row=el('button','dayrow'+(k===curDay?' today':''));
     const o=dateObj(k);
     row.innerHTML='<div class="d"><b>'+o.getUTCDate()+'</b><span>'+dayName(k)+'</span></div>'+
       '<div class="grow"><div class="t" style="font-size:13.5px;font-weight:700">'+(tt.closed?'<span class="pill ok" style="height:20px;font-size:10px">مقفول</span>':'<span class="pill pur" style="height:20px;font-size:10px">مفتوح</span>')+
@@ -994,7 +997,7 @@ function renderItems(root){
     root.appendChild(el('div','hd','<h2>'+esc(g)+'</h2><small>'+rows.length+' صنف</small>'));
     const list=el('div','list');
     rows.forEach(m=>{
-      const r=el('div','rowitem');
+      const r=el('button','rowitem');
       const rc=m.recipe.length;
       r.innerHTML='<div class="grow"><div class="t">'+esc(m.name)+'</div><div class="s">'+(rc?rc+' مكوّن':'من غير ريسبي')+'</div></div>'+
         '<b class="money">'+money(m.price)+' ج</b>';
@@ -1122,7 +1125,7 @@ function manageGroups(){
 function openMore(){
   const body=el('div','');
   const mk=(t,s,fn)=>{
-    const r=el('div','rowitem');
+    const r=el('button','rowitem');
     r.style.cssText='background:none;padding:14px 2px';
     r.innerHTML='<div class="grow"><div class="t">'+t+'</div><div class="s">'+s+'</div></div><span style="color:var(--dim)">›</span>';
     r.addEventListener('click',fn);
@@ -1195,7 +1198,7 @@ function backupSheet(){
   if(!keys.length)list.appendChild(el('div','empty','مفيش نسخ لسه'));
   keys.forEach(k=>{
     const iso=k.replace(SNAP,'');
-    const r=el('div','rowitem');
+    const r=el('button','rowitem');
     r.innerHTML='<div class="grow"><div class="t">'+niceDate(iso)+'</div><div class="s">'+iso+'</div></div><span class="tiny muted">رجّع ›</span>';
     r.addEventListener('click',()=>{
       confirmSheet('ترجّع نسخة '+niceDate(iso)+'؟','البيانات الحالية هتتبدل بالنسخة دي.','رجّع',()=>{
@@ -1271,7 +1274,7 @@ function dayPicker(){
     const list=el('div','list');
     recent.forEach(k=>{
       const tt=dayTotals(k);
-      const r=el('div','rowitem');
+      const r=el('button','rowitem');
       r.innerHTML='<div class="grow"><div class="t">'+niceDate(k)+'</div><div class="s">'+money(tt.s)+' ج مبيعات</div></div>';
       r.addEventListener('click',()=>{curDay=k;closeSheet();render();});
       list.appendChild(r);
