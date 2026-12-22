@@ -8,7 +8,16 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "display_override": [
+  "standalone",
+  "fullscreen"
+ ],
  "orientation": "portrait",
+ "prefer_related_applications": false,
+ "categories": [
+  "business",
+  "productivity"
+ ],
  "background_color": "#08080B",
  "theme_color": "#08080B",
  "icons": [
