@@ -51,8 +51,9 @@ h1,h2,h3,h4,p{margin:0}
   box-shadow:0 6px 18px rgba(139,92,246,.35);
   font-weight:800;font-size:11px;letter-spacing:.5px;color:#fff;font-family:Plex,sans-serif;
 }
-.brand b{font-size:16px;font-weight:800;letter-spacing:-.2px;display:block;line-height:1.1}
-.brand small{font-size:11px;color:var(--mut);display:block;margin-top:1px}
+.brand>div{min-width:0;overflow:hidden}
+.brand b{font-size:14px;font-weight:800;letter-spacing:.1px;display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:10.5px;color:var(--mut);display:block;margin-top:1px;white-space:nowrap}
 .spacer{flex:1}
 .iconbtn{
   width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
@@ -241,7 +242,7 @@ button.rowitem:active{background:var(--card2)}
   <header class="topbar">
     <div class="brand">
       <div class="logo" dir="ltr">SHOT</div>
-      <div><b style="font-size:15.5px;letter-spacing:.2px">System SHOT</b><small id="brandSub">دفتر الكافيه</small></div>
+      <div><b>System SHOT</b><small id="brandSub">دفتر الكافيه</small></div>
     </div>
     <div class="spacer"></div>
     <button class="datechip today" id="dateChip"><span class="dot"></span><span id="dateTxt">النهارده</span></button>
