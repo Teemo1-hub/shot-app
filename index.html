@@ -220,6 +220,7 @@ button.rowitem:active{background:var(--card2)}
 .dayrow .d b{display:block;font-size:17px;font-weight:800;line-height:1.1}
 .dayrow .d span{font-size:10px;color:var(--mut)}
 .dayrow .grow{flex:1;min-width:0}
+.dayrow .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
 .dayrow .amt{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .dayrow.today{background:linear-gradient(90deg,rgba(139,92,246,.13),transparent)}
 
@@ -982,7 +983,7 @@ function renderReports(root){
   days.forEach(k=>{
     const d=S.days[k];if(!d)return;
     const t=dayTotals(k);s+=t.s;e+=t.e;if(t.n)n++;
-    (d.sales||[]).forEach(r=>{const key=r.itemId;const o=items[key]||(items[key]={q:0,amt:0,name:itemById(key)?itemById(key).name:'صنف محذوف'});o.q+=r.qty;o.amt+=r.qty*r.price;});
+    (d.sales||[]).forEach(r=>{const it=r.itemId?itemById(r.itemId):null;const key=r.itemId?('i'+r.itemId):('n:'+(r.name||'?'));const o=items[key]||(items[key]={q:0,amt:0,name:it?it.name:(r.name||'صنف')});o.q+=r.qty;o.amt+=r.qty*r.price;});
     (d.expenses||[]).forEach(r=>{const key=r.cat||'بدون تصنيف';cats[key]=(cats[key]||0)+r.amount;});
   });
   const hero=el('div','hero');
